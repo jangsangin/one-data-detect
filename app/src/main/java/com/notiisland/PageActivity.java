@@ -476,11 +476,14 @@ public class PageActivity extends Activity {
     private void buildSim() {
         title("유심 1개로 보이기");
         LinearLayout c = card(null);
+        apps(c, "적용할 앱 선택", null, "apps_sim", "선택 안 함");
         choice(c, "보여줄 유심", null, new String[]{"데이터 유심 (자동)", "유심 1", "유심 2"},
                 new String[]{"data", "1", "2"}, "sim_keep", "data");
         page.addView(ui.caption("듀얼심일 때 실행되지 않는 앱에 유심이 1개인 것처럼 보이게 합니다. "
-                + "LSPosed의 이 모듈 적용 범위에서 체크한 앱에만 적용되고, 실제 듀얼심은 그대로 작동합니다."));
-        page.addView(ui.caption("앱을 체크하거나 유심을 바꾼 뒤에는 그 앱을 강제 종료하고 다시 실행하세요. "
+                + "선택한 앱에만 적용되고, 실제 듀얼심은 그대로 작동합니다."));
+        page.addView(ui.caption("여기서 고른 앱은 LSPosed의 이 모듈 적용 범위에도 한 번 체크해야 합니다. "
+                + "그 뒤로는 여기서만 켜고 끄면 됩니다."));
+        page.addView(ui.caption("앱이나 유심 선택을 바꾼 뒤에는 그 앱을 강제 종료하고 다시 실행하세요. "
                 + "본인 인증을 하는 앱이라면 등록된 번호의 유심을 고르세요."));
         resetRow("sim_keep");
     }

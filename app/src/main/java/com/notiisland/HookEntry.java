@@ -24,7 +24,7 @@ public class HookEntry implements IXposedHookLoadPackage {
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lp) {
         if (!lp.isFirstApplication) return;
         if (!"com.android.systemui".equals(lp.packageName)) {
-            // LSPosed 범위에 직접 추가한 앱: 유심이 1개로 보이게 한다
+            // 「유심 1개로 보이기」에서 선택한 앱이면 적용
             OneSim.install(lp);
             return;
         }

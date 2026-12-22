@@ -14,7 +14,7 @@ import de.robv.android.xposed.XposedHelpers;
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
 
 /**
- * LSPosed 범위에 넣은 앱의 프로세스 안에서만 유심이 1개로 보이게 한다.
+ * 모듈 앱에서 선택했고 LSPosed 범위에도 들어 있는 앱에만 유심이 1개로 보이게 한다.
  *
  * 남기는 유심은 항상 "슬롯 0"으로 보여준다. 실제로 유심 2를 남기더라도 앱이
  * 0번 슬롯만 훑으면 찾을 수 있어야 하기 때문이다.
@@ -105,6 +105,11 @@ final class OneSim {
             installed = true;
         }
         XSharedPreferences prefs = new XSharedPreferences(SELF, "settings");
+        Set<String> apps = prefs.getStringSet("apps_sim", null);
+        if (apps == null || !apps.contains(lp.packageName)) {
+            XposedBridge.log(TAG + lp.packageName + " 건너뜀 (모듈 앱에서 선택하지 않음)");
+            return;
+        }
         String keep = prefs.getString("sim_keep", "data");
         mode = "1".equals(keep) ? 1 : "2".equals(keep) ? 2 : 0;
 
