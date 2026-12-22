@@ -67,6 +67,7 @@ public class PageActivity extends Activity {
             case "layout": buildLayout(); break;
             case "rules": buildRules(); break;
             case "position": buildPosition(); break;
+            case "sim": buildSim(); break;
             default: buildGeneral(); break;
         }
         page.addView(ui.spacer(28));
@@ -468,6 +469,20 @@ public class PageActivity extends Activity {
                 "an_auto", "an_speed", "an_bounce", "an_text_scroll", "an_press", "an_shake",
                 "an_text_trans", "an_card_text_trans", "an_adaptive_press", "an_expand", "an_collapse",
                 "an_card_zoom", "an_card_drop");
+    }
+
+    // ---------- 유심 1개로 보이기 ----------
+
+    private void buildSim() {
+        title("유심 1개로 보이기");
+        LinearLayout c = card(null);
+        choice(c, "보여줄 유심", null, new String[]{"데이터 유심 (자동)", "유심 1", "유심 2"},
+                new String[]{"data", "1", "2"}, "sim_keep", "data");
+        page.addView(ui.caption("듀얼심일 때 실행되지 않는 앱에 유심이 1개인 것처럼 보이게 합니다. "
+                + "LSPosed의 이 모듈 적용 범위에서 체크한 앱에만 적용되고, 실제 듀얼심은 그대로 작동합니다."));
+        page.addView(ui.caption("앱을 체크하거나 유심을 바꾼 뒤에는 그 앱을 강제 종료하고 다시 실행하세요. "
+                + "본인 인증을 하는 앱이라면 등록된 번호의 유심을 고르세요."));
+        resetRow("sim_keep");
     }
 
     private void buildPosition() {

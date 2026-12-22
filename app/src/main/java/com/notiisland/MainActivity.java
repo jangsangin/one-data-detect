@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
         page.addView(ui.section("시스템과 앱 연결"));
         LinearLayout c3 = ui.card();
         ui.addRow(c3, ui.iconRow("⚙", 0xFF8E8E93, "모듈 · 권한 · 표시 방식", v -> open("general")));
+        ui.addRow(c3, ui.iconRow("①", 0xFF5E5CE6, "유심 1개로 보이기", v -> open("sim")));
         page.addView(c3);
 
         page.addView(ui.caption("v" + versionName() + " · Powered By LeSeraphim"));

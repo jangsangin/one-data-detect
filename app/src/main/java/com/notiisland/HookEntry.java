@@ -22,7 +22,12 @@ public class HookEntry implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lp) {
-        if (!"com.android.systemui".equals(lp.packageName) || !lp.isFirstApplication) return;
+        if (!lp.isFirstApplication) return;
+        if (!"com.android.systemui".equals(lp.packageName)) {
+            // LSPosed 범위에 직접 추가한 앱: 유심이 1개로 보이게 한다
+            OneSim.install(lp);
+            return;
+        }
 
         XposedHelpers.findAndHookMethod(Application.class, "onCreate", new XC_MethodHook() {
             @Override
