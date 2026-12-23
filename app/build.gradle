@@ -10,8 +10,8 @@ android {
         applicationId 'com.leseraphim.onesim'
         minSdk 30
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '2.0'
     }
 
     buildTypes {
@@ -33,5 +33,5 @@ android {
 
 dependencies {
     // LSPosed가 제공하므로 APK에 포함하지 않음
-    compileOnly 'de.robv.android.xposed:api:82'
+    compileOnly 'io.github.libxposed:api:102.0.0'
 }

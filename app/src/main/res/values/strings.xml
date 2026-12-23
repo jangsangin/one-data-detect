@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">유심 1개로 보이기</string>
-    <string name="module_desc">선택한 앱에만 유심이 1개인 것처럼 보이게 합니다.</string>
+    <string name="module_desc">체크한 앱에만 유심이 1개(데이터 유심)인 것처럼 보이게 합니다.</string>
 </resources>
