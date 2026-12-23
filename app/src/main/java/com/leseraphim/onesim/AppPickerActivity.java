@@ -1,4 +1,4 @@
-package com.notiisland;
+package com.leseraphim.onesim;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -31,7 +31,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * 아일랜드에 띄울 앱 선택 화면.
+ * 적용할 앱 선택 화면.
  * 검색창은 위에 고정되고, 목록은 키보드 바로 위까지만 차지해서 결과가 가려지지 않는다.
  */
 public class AppPickerActivity extends Activity {
@@ -49,7 +49,7 @@ public class AppPickerActivity extends Activity {
     private Adapter adapter;
     private String filter = "";
     private TextView count;
-    private String key = "apps";
+    private String key = Prefs.APPS;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

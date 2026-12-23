@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.notiisland'
+    namespace 'com.leseraphim.onesim'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.notiisland'
+        applicationId 'com.leseraphim.onesim'
         minSdk 30
         targetSdk 35
-        versionCode 11
-        versionName '2.4'
+        versionCode 1
+        versionName '1.0'
     }
 
     buildTypes {
@@ -34,6 +34,4 @@ android {
 dependencies {
     // LSPosed가 제공하므로 APK에 포함하지 않음
     compileOnly 'de.robv.android.xposed:api:82'
-    // 가사 수신 (SuperLyric, LGPL) — https://github.com/HChenX/SuperLyricApi
-    implementation 'com.github.HChenX:SuperLyricApi:4.0'
 }

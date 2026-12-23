@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">알림 아일랜드</string>
-    <string name="module_desc">선택한 앱의 알림을 카메라 주변 아일랜드로 표시합니다. 적용 범위: 시스템 UI. + 「유심 1개로 보이기」에서 선택한 앱</string>
-    <string-array name="xposed_scope">
-        <item>com.android.systemui</item>
-    </string-array>
+    <string name="app_name">유심 1개로 보이기</string>
+    <string name="module_desc">선택한 앱에만 유심이 1개인 것처럼 보이게 합니다.</string>
 </resources>

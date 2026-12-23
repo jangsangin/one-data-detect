@@ -1,4 +1,4 @@
-package com.notiisland;
+package com.leseraphim.onesim;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -25,7 +25,6 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.LinearLayout;
-import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -124,12 +123,6 @@ final class Ui {
         return t;
     }
 
-    TextView section(String s) {
-        TextView t = tv(s, 13, label);
-        t.setPadding(dp(26), dp(20), dp(24), dp(8));
-        return t;
-    }
-
     /** 흰 둥근 카드. addRow로 행을 넣으면 사이에 구분선이 자동으로 들어감 */
     LinearLayout card() {
         LinearLayout l = new LinearLayout(c);
@@ -190,20 +183,6 @@ final class Ui {
         LinearLayout row;
     }
 
-    /** 의존 항목처럼 흐리게 + 누름 막기 */
-    static void setRowEnabled(View row, boolean on) {
-        row.setAlpha(on ? 1f : 0.42f);
-        setEnabledDeep(row, on);
-    }
-
-    private static void setEnabledDeep(View v, boolean on) {
-        v.setEnabled(on);
-        if (v instanceof ViewGroup) {
-            ViewGroup g = (ViewGroup) v;
-            for (int i = 0; i < g.getChildCount(); i++) setEnabledDeep(g.getChildAt(i), on);
-        }
-    }
-
     NavRow navRow(CharSequence title, CharSequence subtitle, CharSequence value,
                   boolean accent, View.OnClickListener click) {
         LinearLayout r = rowBase();
@@ -257,165 +236,10 @@ final class Ui {
         return s;
     }
 
-    static final class SwitchRow {
-        View view;
-        Switch sw;
-        TextView subtitle;
-    }
-
-    SwitchRow switchRowEx(CharSequence title, CharSequence subtitle, boolean checked,
-                          Switch.OnCheckedChangeListener l) {
-        LinearLayout r = rowBase();
-        LinearLayout col = titles(title, subtitle);
-        r.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        Switch s = makeSwitch();
-        s.setChecked(checked);
-        s.setOnCheckedChangeListener(l);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.setMarginStart(dp(12));
-        r.addView(s, slp);
-        r.setBackground(ripple());
-        r.setOnClickListener(v -> s.toggle());
-        SwitchRow sr = new SwitchRow();
-        sr.view = r;
-        sr.sw = s;
-        sr.subtitle = (TextView) col.getChildAt(1);
-        return sr;
-    }
-
-    View switchRow(CharSequence title, CharSequence subtitle, boolean checked,
-                   Switch.OnCheckedChangeListener l) {
-        return switchRowEx(title, subtitle, checked, l).view;
-    }
-
-    interface IntCallback {
-        void onValue(int v);
-    }
-
-    View sliderRow(CharSequence title, int min, int max, int value, String unit, IntCallback done) {
-        LinearLayout col = new LinearLayout(c);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(20), dp(16), dp(20), dp(12));
-
-        String u = unit.isEmpty() || unit.equals("%") || unit.equals("dp") || unit.equals("sp")
-                || unit.equals("ms") ? unit : " " + unit;
-        LinearLayout top = new LinearLayout(c);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        top.addView(tv(title, 17, text),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView val = tv(value + u, 15, sub);
-        top.addView(val);
-        col.addView(top);
-
-        int th = dp(18);
-        GradientDrawable trackBg = new GradientDrawable();
-        trackBg.setColor(dark ? 0xFF39393D : 0xFFE6E6EB);
-        trackBg.setCornerRadius(th / 2f);
-        GradientDrawable fill = new GradientDrawable();
-        fill.setColor(blue);
-        fill.setCornerRadius(th / 2f);
-        android.graphics.drawable.ClipDrawable clip =
-                new android.graphics.drawable.ClipDrawable(fill, Gravity.START, android.graphics.drawable.ClipDrawable.HORIZONTAL);
-        android.graphics.drawable.LayerDrawable prog =
-                new android.graphics.drawable.LayerDrawable(new Drawable[]{trackBg, clip});
-        prog.setId(0, android.R.id.background);
-        prog.setId(1, android.R.id.progress);
-
-        GradientDrawable thumb = new GradientDrawable();
-        thumb.setShape(GradientDrawable.OVAL);
-        thumb.setColor(Color.WHITE);
-        thumb.setStroke(dp(3), blue);
-        thumb.setSize(dp(20), dp(20));
-
-        SeekBar bar = new SeekBar(c);
-        bar.setMin(min);
-        bar.setMax(max);
-        bar.setProgressDrawable(prog);
-        bar.setThumb(thumb);
-        bar.setThumbOffset(0);
-        bar.setSplitTrack(false);
-        bar.setMinHeight(th);
-        bar.setMaxHeight(th);
-        bar.setProgress(value);
-        bar.setPadding(dp(12), dp(8), dp(12), dp(8));
-        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s, int v, boolean user) {
-                val.setText(v + u);
-            }
-
-            public void onStartTrackingTouch(SeekBar s) {
-            }
-
-            public void onStopTrackingTouch(SeekBar s) {
-                done.onValue(s.getProgress());
-            }
-        });
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = dp(10);
-        blp.setMargins(-dp(8), dp(10), -dp(8), 0);
-        col.addView(bar, blp);
-        return col;
-    }
-
     View spacer(int dpH) {
         View v = new View(c);
         v.setLayoutParams(new LinearLayout.LayoutParams(1, dp(dpH)));
         return v;
-    }
-
-    // ---------- 스타 아일랜드 스타일 추가 부품 ----------
-
-    /** 홈 상단: 오른쪽 둥근 버튼들 + 큰 제목 */
-    View homeHeader(String title, String[] glyphs, Runnable[] actions) {
-        LinearLayout col = new LinearLayout(c);
-        col.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout bar = new LinearLayout(c);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.END);
-        bar.setPadding(dp(16), dp(10), dp(16), 0);
-        for (int i = 0; i < glyphs.length; i++) {
-            final Runnable r = actions[i];
-            TextView b = tv(glyphs[i], 22, text);
-            b.setGravity(Gravity.CENTER);
-            GradientDrawable circle = new GradientDrawable();
-            circle.setShape(GradientDrawable.OVAL);
-            circle.setColor(card);
-            b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22000000), circle, null));
-            b.setElevation(dp(2));
-            b.setOnClickListener(v -> r.run());
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(52), dp(52));
-            lp.setMarginStart(dp(12));
-            bar.addView(b, lp);
-        }
-        col.addView(bar);
-        TextView t = tv(title, 36, text);
-        t.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        t.setPadding(dp(24), dp(18), dp(24), dp(6));
-        col.addView(t);
-        return col;
-    }
-
-    /** 색 아이콘 + 제목 + › */
-    View iconRow(String glyph, int color, CharSequence title, View.OnClickListener click) {
-        LinearLayout r = rowBase();
-        TextView ic = tv(glyph, 20, Color.WHITE);
-        ic.setGravity(Gravity.CENTER);
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(dp(10));
-        ic.setBackground(g);
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(36), dp(36));
-        ilp.setMarginEnd(dp(18));
-        r.addView(ic, ilp);
-        r.addView(tv(title, 17, text), new LinearLayout.LayoutParams(0,
-                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        r.addView(tv("›", 26, sub));
-        r.setBackground(ripple());
-        r.setOnClickListener(click);
-        return r;
     }
 
     /** 여러 값 중 하나 고르기 (값 옆에 ⌃⌄) */
@@ -471,11 +295,5 @@ final class Ui {
             a.startActivity(i);
         });
         return n;
-    }
-
-    View pending(CharSequence what) {
-        TextView t = tv(what, 14, sub);
-        t.setPadding(dp(22), dp(18), dp(22), dp(18));
-        return t;
     }
 }

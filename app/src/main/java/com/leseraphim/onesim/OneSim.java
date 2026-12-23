@@ -1,4 +1,4 @@
-package com.notiisland;
+package com.leseraphim.onesim;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XSharedPreferences;
 import de.robv.android.xposed.XposedBridge;
@@ -23,9 +24,9 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam;
  * 겹쳐 호출되면 가장 바깥 호출만 바꾼다(DEPTH). 단, "기본 유심 ID"는 내부에서도
  * 남긴 유심을 가리켜야 하므로 항상 바꾼다(everyDepth).
  */
-final class OneSim {
-    private static final String TAG = HookEntry.TAG + "유심 1개 표시: ";
-    private static final String SELF = "com.notiisland";
+public class OneSim implements IXposedHookLoadPackage {
+    private static final String TAG = "OneSim: ";
+    private static final String SELF = "com.leseraphim.onesim";
     private static final int INVALID = -1;
 
     /** 여기에 적용하면 전화 기능 자체가 망가질 수 있어 선택해도 무시한다. */
@@ -96,9 +97,9 @@ final class OneSim {
         }
     }
 
-    private OneSim() {}
-
-    static void install(LoadPackageParam lp) {
+    @Override
+    public void handleLoadPackage(LoadPackageParam lp) {
+        if (!lp.isFirstApplication) return;
         if (BLOCKED.contains(lp.packageName) || BLOCKED.contains(lp.processName)) return;
         synchronized (OneSim.class) {
             if (installed) return;
